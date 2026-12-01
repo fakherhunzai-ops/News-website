@@ -8,15 +8,16 @@
   <title>The Global Strategic Outlook — Policy Journal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="masthead">
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"><span id="readingProgressFill"></span></div>
+  <header class="masthead" id="top">
     <div class="masthead-inner">
       <div class="brand-block">
         <div class="eyebrow">POLICY JOURNAL &amp; STRATEGIC ANALYSIS <span class="eyebrow-dot">•</span> <span id="today"></span></div>
-        <a class="brand" href="#" id="homeLink" aria-label="The Global Strategic Outlook home">The Global <em>Strategic</em><br class="mobile-break" /> Outlook<span class="brand-period">.</span></a>
+        <h1 class="brand-heading"><a class="brand" href="#" id="homeLink" aria-label="The Global Strategic Outlook home">The Global <em>Strategic</em><br class="mobile-break" /> Outlook<span class="brand-period">.</span></a></h1>
         <p class="tagline">A Global Digital Think-Tank on Geopolitics, Security &amp; Policy Discourse</p>
       </div>
       <div class="masthead-actions">
@@ -32,18 +33,19 @@
   <nav class="category-bar" aria-label="Main navigation">
     <div class="nav-inner">
       <div class="nav-links" id="navLinks"></div>
-      <div class="nav-tools"><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg><input type="search" id="searchInput" placeholder="Search briefings..." aria-label="Search briefings" /><kbd>⌕</kbd></label>
+      <div class="nav-tools"><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg><input type="search" id="searchInput" placeholder="Search briefings..." aria-label="Search briefings" /><button type="button" id="clearSearch" class="clear-search" aria-label="Clear search" hidden>×</button><kbd>⌕</kbd></label>
       <button class="saved-trigger" id="savedButton" aria-label="Open saved articles">♧ <span>Saved</span><b id="savedCount">0</b></button></div>
     </div>
   </nav>
 
-  <main>
+  <main id="homePage">
     <section class="hero-grid page-wrap" aria-label="Featured analysis">
       <div class="lead-column">
         <div class="section-kicker"><span class="red-rule"></span> LEAD ANALYSIS <span class="kicker-line"></span><span class="kicker-count">01 / 02</span></div>
         <article class="feature-card lead-card" data-article="0" tabindex="0" role="button" aria-label="Read lead analysis">
           <div class="image-wrap lead-image"><img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1400&q=85" alt="United Nations flags flying outside the headquarters" /><span class="image-credit">DIPLOMACY &amp; STATECRAFT</span></div>
           <div class="feature-copy">
+            <span class="feature-badge">FEATURED</span>
             <span class="category-label">GEOPOLITICS <i>—</i> LONG READ</span>
             <h2>The new architecture of power: who writes the rules of a shifting world?</h2>
             <p class="excerpt">As old alliances are tested and new coalitions emerge, the contest to shape global norms is moving into a decisive new chapter.</p>
@@ -69,6 +71,7 @@
 
     <section class="content-layout page-wrap" id="journal">
       <div class="feed-column">
+        <div class="filter-banner" id="filterBanner" hidden><span>FILTERED VIEW <b id="activeFilterName"></b></span><button type="button" id="resetFilter">Show all articles <span>×</span></button></div>
         <div class="feed-heading">
           <div><span class="overline">THE JOURNAL</span><h2>Latest Policy Briefs <span>&amp;</span> Commentary</h2></div>
           <span class="result-count" id="resultCount"></span>
@@ -88,9 +91,9 @@
           <h3>Strategy, delivered.</h3>
           <p>Our editors’ essential reading on the forces shaping tomorrow. Thoughtful, independent, in your inbox.</p>
           <form id="newsletterForm" class="newsletter-form" novalidate>
-            <label class="sr-only" for="newsletterEmail">Your email address</label><input type="email" id="newsletterEmail" placeholder="Your email address" required />
+            <label class="sr-only" for="newsletterEmail">Your email address</label><input type="email" id="newsletterEmail" placeholder="Your email address" aria-describedby="newsletterError" required /><small id="newsletterError" class="newsletter-error" aria-live="polite"></small>
             <button type="submit">Subscribe <span>→</span></button>
-            <small>By subscribing, you agree to our <button type="button" class="inline-link" data-modal="about">privacy policy</button>.</small>
+            <small>By subscribing, you agree to our <button type="button" class="inline-link" data-modal="privacy">privacy policy</button>.</small>
           </form>
           <div class="newsletter-foot"><span>WEEKLY · FREE</span><span>NO NOISE, JUST SIGNAL</span></div>
         </section>
@@ -98,12 +101,15 @@
       </aside>
     </section>
   </main>
+  <main id="articlePage" class="article-page-wrap" hidden>
+    <article id="articleContent" class="article-page" aria-live="polite"></article>
+  </main>
 
   <footer class="site-footer">
     <div class="footer-main page-wrap">
       <div class="footer-about"><a class="footer-brand" href="#" id="footerHome">The Global <em>Strategic</em><br/>Outlook<span>.</span></a><p>An independent digital journal advancing informed debate on geopolitics, security and public policy.</p><div class="footer-social"><button type="button" data-share-site="linkedin" aria-label="Share on LinkedIn">in</button><button type="button" data-share-site="x" aria-label="Share on X">𝕏</button><a href="mailto:editorial@globalstrategicoutlook.org" aria-label="Email the editors">✉</a></div></div>
       <div class="footer-links"><span class="footer-label">EDITORIAL SECTIONS</span><a href="#" data-category="Geopolitics">Geopolitics</a><a href="#" data-category="Security">Security &amp; Defence</a><a href="#" data-category="Politics">Politics &amp; Governance</a><a href="#" data-category="Economy">Economy &amp; Trade</a><a href="#" data-category="Environment">Climate &amp; Environment</a><a href="#" data-category="Book Reviews">Book Reviews</a></div>
-      <div class="footer-links"><span class="footer-label">CONTRIBUTORS &amp; INFO</span><button data-modal="about">About the Journal</button><button data-modal="writers">Writers Pool</button><button data-modal="pitch">Submit an Article</button><button data-modal="about">Contact &amp; Editorial Policy</button><a href="#top">Privacy &amp; Terms</a></div>
+      <div class="footer-links"><span class="footer-label">CONTRIBUTORS &amp; INFO</span><button data-modal="about">About the Journal</button><button data-modal="writers">Writers Pool</button><button data-modal="pitch">Submit an Article</button><button data-modal="about">Contact &amp; Editorial Policy</button><button data-modal="privacy">Privacy &amp; Terms</button></div>
     </div>
     <div class="footer-bottom page-wrap"><span>© <span id="year"></span> The Global Strategic Outlook. All rights reserved.</span><span class="developed">DEVELOPED BY <b>ARENA AI</b></span><a href="#top" class="back-top">BACK TO TOP ↑</a></div>
   </footer>
